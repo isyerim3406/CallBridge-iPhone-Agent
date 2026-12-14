@@ -1,0 +1,22 @@
+name: H15 Uplink Probe v2
+on:
+  push:
+    branches: [h15-uplink-probe-v2]
+    paths: ['h15-probe/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build arm64 iOS 15 rootless package
+        run: |
+          brew install dpkg
+          bash h15-probe/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: H15-UplinkProbe
+          path: h15-probe/out/*.deb
+          if-no-files-found: error
